@@ -19,6 +19,7 @@ public class BaseTest {
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
+        options.addArguments("guest");
         options.addArguments("headless");
 
         driver = new ChromeDriver(options);
@@ -27,7 +28,7 @@ public class BaseTest {
         productsPage = new ProductsPage(driver);
     }
 
-    @AfterEach
+   @AfterEach
     public void tearDown() {
         driver.quit();
     }
