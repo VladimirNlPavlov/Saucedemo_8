@@ -30,8 +30,11 @@ public class ProductsPage extends BasePage {
         driver.findElement(addBackpackBtn).click();
     }
 
+    public boolean cartBadgeIsVisible() {
+        return driver.findElement(shoppingCart).isDisplayed();
+    }
+
     public String getCartItemsText() {
         return driver.findElement(shoppingCart).getText();
     }
-
 }
