@@ -9,7 +9,6 @@ public class ProductsPage extends BasePage {
     private final By addBackpackBtn = By.cssSelector("[data-test='add-to-cart-sauce-labs-backpack']");
     private final By shoppingCart = By.cssSelector("[data-test='shopping-cart-badge']");
 
-
     public ProductsPage(WebDriver driver) {
         super(driver);
     }

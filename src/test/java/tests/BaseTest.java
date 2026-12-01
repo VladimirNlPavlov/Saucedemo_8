@@ -28,7 +28,7 @@ public class BaseTest {
         productsPage = new ProductsPage(driver);
     }
 
-   @AfterEach
+    @AfterEach
     public void tearDown() {
         driver.quit();
     }

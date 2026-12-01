@@ -31,6 +31,4 @@ public class LoginPage extends BasePage {
     public String getTitleText() {
         return driver.findElement(errorText).getText();
     }
-
-
 }
