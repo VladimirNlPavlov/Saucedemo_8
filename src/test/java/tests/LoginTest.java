@@ -1,41 +1,24 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LoginTest extends BaseTest {
 
-    @Test
-    public void lockedOutUser() {
-        loginPage.open();
-        loginPage.login("locked_out_user", "secret_sauce");
-        assertTrue(loginPage.getMsgVisible());
-        assertEquals(loginPage.getTitleText(), "Epic sadface: Sorry, this user has been locked out.");
-    }
+    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
+    @CsvSource({"locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
+            "'', secret_sauce, 'Epic sadface: Username is required'",
+            "standard_user, '', 'Epic sadface: Password is required'",
+            "standard_user, secret, 'Epic sadface: Username and password do not match any user in this service'"})
 
-    @Test
-    public void noUsernameLogin() {
+    public void incorrectLogin(String username, String password, String expectedError) {
         loginPage.open();
-        loginPage.login("", "secret_sauce");
+        loginPage.login(username, password);
         assertTrue(loginPage.getMsgVisible());
-        assertEquals(loginPage.getTitleText(), "Epic sadface: Username is required");
-    }
-
-    @Test
-    public void noPasswordLogin() {
-        loginPage.open();
-        loginPage.login("standard_user", "");
-        assertTrue(loginPage.getMsgVisible());
-        assertEquals(loginPage.getTitleText(), "Epic sadface: Password is required");
-    }
-
-    @Test
-    public void wrongPassword() {
-        loginPage.open();
-        loginPage.login("standard_user", "secret");
-        assertTrue(loginPage.getMsgVisible());
-        assertEquals(loginPage.getTitleText(), "Epic sadface: Username and password do not match any user in this service");
+        assertEquals(loginPage.getTitleText(), expectedError);
     }
 
     @Test
