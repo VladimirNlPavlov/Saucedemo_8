@@ -28,5 +28,6 @@ public class LoginTest extends BaseTest {
         assertTrue(productsPage.productsPageOpened());
         assertTrue(productsPage.pageTitleIsVisible());
         assertEquals(productsPage.getTitleText(), "Products");
+        assertEquals(productsPage.getTitleColor(), "rgba(19, 35, 34, 1)");
     }
 }
