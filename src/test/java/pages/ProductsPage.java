@@ -30,7 +30,6 @@ public class ProductsPage extends BasePage {
         return driver.getCurrentUrl().contains(productsPageUrl);
     }
 
-
     public void addProductToCart(String goodsName) {
         By addToCartBtn = By.xpath(ADD_TO_CART.formatted(goodsName));
         driver.findElement(addToCartBtn).click();
