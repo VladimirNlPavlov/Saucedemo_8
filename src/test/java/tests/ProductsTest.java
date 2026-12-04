@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
-            List.of("Sauce Labs Backpack","Sauce Labs Bike Light",
+            List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
                     "Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket",
                     "Sauce Labs Onesie", "Test.allTheThings() T-Shirt (Red)");
 

@@ -12,11 +12,6 @@ public class CartPage extends BasePage {
     private final String cartPageUrl = "cart.html";
     private final By cartTitle = By.cssSelector("[data-test='title']");
     private final By listOfProducts = By.cssSelector(".inventory_item_name");
-    public static final List<String> goodsList = List.of(
-            "Sauce Labs Backpack",
-            "Sauce Labs Bike Light",
-            "Sauce Labs Bolt T-Shirt");
-
 
     public CartPage(WebDriver driver) {
         super(driver);
