@@ -20,10 +20,10 @@ public class CartTest extends BaseTest {
     }
 
     @Test
-    public void getCartProducts() throws InterruptedException {
+    public void getCartProducts() {
         cartPage.clickCartBtn();
         assertTrue(cartPage.cartPageOpened());
         assertTrue(cartPage.pageTitleIsVisible());
-        assertEquals(cartPage.getProductsNames(), CartPage.goodsList);
+        assertTrue(cartPage.getProductsNames().equals(CartPage.goodsList));
     }
 }
