@@ -1,33 +1,33 @@
 package tests;
 
+import enums.LoginError;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.*;
+import static user.UserFactory.*;
 
 public class LoginTest extends BaseTest {
 
-    @ParameterizedTest(name = "Проверка входа: логин {0} и пароль {1}")
-    @CsvSource({"locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
-            "'', secret_sauce, 'Epic sadface: Username is required'",
-            "standard_user, '', 'Epic sadface: Password is required'",
-            "standard_user, secret, 'Epic sadface: Username and password do not match any user in this service'"})
-
-    public void incorrectLogin(String username, String password, String expectedError) {
+    @ParameterizedTest(name = "Проверка входа: {0} -> {1}")
+    @EnumSource(LoginError.class)
+    public void incorrectLogin(LoginError expectedError) {
         loginPage.open();
-        loginPage.login(username, password);
+        loginPage.login(expectedError.getUser());
         assertTrue(loginPage.getMsgVisible());
-        assertEquals(loginPage.getTitleText(), expectedError);
+        assertEquals(loginPage.getTitleText(), expectedError.getTextError());
     }
 
     @Test
     public void correctLogin() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withUserPermission());
         assertTrue(productsPage.productsPageOpened());
         assertTrue(productsPage.pageTitleIsVisible());
-        assertEquals(productsPage.getTitleText(), "Products");
+        assertEquals(productsPage.getTitleText(), PRODUCTS.getDisplayName());
         assertEquals(productsPage.getTitleColor(), "rgba(19, 35, 34, 1)");
     }
+
 }
