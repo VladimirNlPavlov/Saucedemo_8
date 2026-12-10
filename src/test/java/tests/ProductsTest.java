@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static user.UserFactory.withUserPermission;
 
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
@@ -23,7 +24,7 @@ public class ProductsTest extends BaseTest {
     @BeforeEach
     public void login() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withUserPermission());
     }
 
     @Test
