@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -18,6 +19,7 @@ public class CartPage extends BasePage {
         super(driver);
     }
 
+    @Step("Получить названия товаров в корзине")
     public ArrayList<String> getProductsNames() {
 
         List<WebElement> allProducts = driver.findElements(listOfProducts);
@@ -29,19 +31,23 @@ public class CartPage extends BasePage {
         return names;
     }
 
+    @Step("Открыть страницу корзины")
     public void clickCartBtn() {
         driver.findElement(cartButton).click();
     }
 
+    @Step("Проверить, что открыта страница корзины")
     public boolean cartPageOpened() {
         return driver.getCurrentUrl().contains(cartPageUrl);
     }
 
+    @Step("Проверить, что заголовок страницы отображается")
     public boolean pageTitleIsVisible() {
         wait.until((ExpectedConditions.visibilityOfElementLocated(cartTitle)));
         return driver.findElement(cartTitle).isDisplayed();
     }
 
+    @Step("Получить названия товаров в корзине")
     public String getTitleText() {
         wait.until((ExpectedConditions.visibilityOfElementLocated(cartTitle)));
         return driver.findElement(cartTitle).getText();

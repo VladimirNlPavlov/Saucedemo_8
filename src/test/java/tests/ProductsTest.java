@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static user.UserFactory.withUserPermission;
 
+@Epic("Интернет-магазин Swag Labs")
+@Feature("Страница товаров")
+@Owner("Vladimir Pavlov email@gmail.com")
 public class ProductsTest extends BaseTest {
     List<String> goodsList =
             List.of("Sauce Labs Backpack", "Sauce Labs Bike Light",
@@ -27,6 +31,9 @@ public class ProductsTest extends BaseTest {
         loginPage.login(withUserPermission());
     }
 
+    @TmsLink("Saucedemo_8")
+    @Severity(SeverityLevel.BLOCKER)
+    @Story("Добавление товаров в корзину")
     @Test
     @DisplayName("Добавление 1 товара в корзину")
     public void addOneProductToCart() {
@@ -36,6 +43,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(1, productsPage.getCartItemsText());
     }
 
+    @TmsLink("Saucedemo_8")
+    @Severity(SeverityLevel.CRITICAL)
+    @Story("Добавление товаров в корзину")
     @Test
     @DisplayName("Добавление 3 товаров в корзину")
     public void addThreeProductsToCart() {
@@ -43,6 +53,9 @@ public class ProductsTest extends BaseTest {
         assertEquals(3, productsPage.getCartItemsText());
     }
 
+    @TmsLink("Saucedemo_8")
+    @Severity(SeverityLevel.CRITICAL)
+    @Story("Добавление товаров в корзину")
     @Test
     @DisplayName("Добавление 5 товаров в корзину")
     public void addFiveProductsToCart() {
