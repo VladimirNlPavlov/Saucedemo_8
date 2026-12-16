@@ -17,6 +17,7 @@
         <lombok.version>1.18.48</lombok.version>
         <aspectjweaver.version>1.9.25.1</aspectjweaver.version>
         <allureweaver.version>2.35.5</allureweaver.version>
+        <aassertj.version>3.27.7</aassertj.version>
     </properties>
 
     <dependencies>
@@ -44,7 +45,11 @@
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-junit5</artifactId>
             <version>${allureweaver.version}</version>
-            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${aassertj.version}</version>
         </dependency>
     </dependencies>
 
