@@ -8,8 +8,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static enums.TitleNaming.CARTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withUserPermission;
 
 @Epic("Интернет-магазин Swag Labs")
@@ -39,9 +37,9 @@ public class CartTest extends BaseTest {
     @DisplayName("Проверка товаров в корзине")
     public void getCartProducts() {
         cartPage.clickCartBtn();
-        assertTrue(cartPage.cartPageOpened());
-        assertTrue(cartPage.pageTitleIsVisible());
-        assertEquals(cartPage.getTitleText(), CARTS.getDisplayName());
-        assertTrue(cartPage.getProductsNames().equals(goodsList));
+        softly.assertThat(cartPage.cartPageOpened()).isTrue();
+        softly.assertThat(cartPage.pageTitleIsVisible()).isTrue();
+        softly.assertThat(cartPage.getTitleText()).isEqualTo(CARTS.getDisplayName());
+        softly.assertThat(cartPage.getProductsNames()).isEqualTo(goodsList);
     }
 }

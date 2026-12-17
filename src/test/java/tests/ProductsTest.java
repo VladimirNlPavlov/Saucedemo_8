@@ -3,11 +3,11 @@ package tests;
 import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static user.UserFactory.withUserPermission;
 
 @Epic("Интернет-магазин Swag Labs")
@@ -31,35 +31,15 @@ public class ProductsTest extends BaseTest {
         loginPage.login(withUserPermission());
     }
 
-    @TmsLink("Saucedemo_8")
     @Severity(SeverityLevel.BLOCKER)
     @Story("Добавление товаров в корзину")
-    @Test
-    @DisplayName("Добавление 1 товара в корзину")
-    public void addOneProductToCart() {
-        productsPage.addProductToCart("Sauce Labs Backpack");
-        assertTrue(productsPage.cartBadgeIsVisible());
-        assertEquals("rgba(226, 35, 26, 1)", productsPage.cartBadgeColor());
-        assertEquals(1, productsPage.getCartItemsText());
-    }
-
-    @TmsLink("Saucedemo_8")
-    @Severity(SeverityLevel.CRITICAL)
-    @Story("Добавление товаров в корзину")
-    @Test
-    @DisplayName("Добавление 3 товаров в корзину")
-    public void addThreeProductsToCart() {
-        addProductsToCart(3);
-        assertEquals(3, productsPage.getCartItemsText());
-    }
-
-    @TmsLink("Saucedemo_8")
-    @Severity(SeverityLevel.CRITICAL)
-    @Story("Добавление товаров в корзину")
-    @Test
-    @DisplayName("Добавление 5 товаров в корзину")
-    public void addFiveProductsToCart() {
-        addProductsToCart(5);
-        assertEquals(5, productsPage.getCartItemsText());
+    @ParameterizedTest(name = "Добавление {0} товаров в корзину")
+    @ValueSource(ints = {1, 3, 5})
+    @DisplayName("Счётчик корзины показывает количество добавленных товаров")
+    public void cartBadgeShowsAddedCount(int count) {
+        addProductsToCart(count);
+        softly.assertThat(productsPage.cartBadgeIsVisible()).isTrue();
+        softly.assertThat("rgba(226, 35, 26, 1)").isEqualTo(productsPage.cartBadgeColor());
+        softly.assertThat(count).isEqualTo(productsPage.getCartItemsText());
     }
 }
